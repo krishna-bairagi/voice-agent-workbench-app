@@ -506,7 +506,7 @@ def _extract_slots_and_intent(
     if persona_id == "outbound_lead_qual":
         # Company size / seats
         size_match = re.search(
-            r"\b(\d{1,5})\s*(?:\+?\s*)?(?:seats|agents|reps|employees|people|users)\b",
+            r"\b(\d{1,5})\s*(?:\+?\s*)?(?:(?:support|sales|customer|active|call\s+center)\s+)?(?:seats|agents|reps|employees|people|users)\b",
             lower,
         )
         if size_match:

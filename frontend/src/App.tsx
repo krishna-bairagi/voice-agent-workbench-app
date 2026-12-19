@@ -128,6 +128,7 @@ export default function App() {
   const [isListening, setIsListening] = useState<boolean>(false);
   const [speechNotice, setSpeechNotice] = useState<string | null>(null);
   const recognitionRef = useRef<SpeechRecognitionInstance | null>(null);
+  const transcriptFeedRef = useRef<HTMLDivElement | null>(null);
 
   // Stress benchmark state
   const [benchTurns, setBenchTurns] = useState<number>(25);
@@ -149,6 +150,12 @@ export default function App() {
   );
 
   const latestTurn = personaTurns[personaTurns.length - 1] ?? null;
+
+  useEffect(() => {
+    if (transcriptFeedRef.current) {
+      transcriptFeedRef.current.scrollTop = transcriptFeedRef.current.scrollHeight;
+    }
+  }, [personaTurns.length, selectedPersonaId]);
 
   const currentState = latestTurn?.next_state ?? activePersona?.states[0] ?? "greeting";
   const knownSlots = latestTurn?.merged_slots ?? {};
@@ -707,7 +714,7 @@ export default function App() {
             </div>
 
             {/* Scrollable Conversation Transcript */}
-            <div className="transcript-feed" aria-live="polite">
+            <div className="transcript-feed" ref={transcriptFeedRef} aria-live="polite">
               {activePersona && (
                 <article className="transcript-bubble bubble-agent">
                   <div className="bubble-header">

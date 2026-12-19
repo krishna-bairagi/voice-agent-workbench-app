@@ -49,10 +49,12 @@ def test_presets_endpoint_contains_all_personas_and_providers():
 def test_latency_waterfall_math_sums_accurately():
     req = SimulateTurnRequest(
         persona_id="outbound_lead_qual",
-        utterance="We have 120 seats and want to launch in Q2.",
+        utterance="We have around 120 support seats and want to launch in Q2.",
         seed=42,
     )
     res = simulate_turn(req)
+    assert res.extracted_slots["company_size"] == "120 seats"
+    assert res.extracted_slots["timeline"] == "Q2"
     assert len(res.latency_breakdown) == 5
     stage_sum = round(sum(s.ms for s in res.latency_breakdown), 1)
     assert abs(stage_sum - res.total_v2v_ms) <= 0.2
